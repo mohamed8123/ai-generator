@@ -1,0 +1,131 @@
+/* ==========================================================================
+   ClipCraft AI - Main Stylesheet
+   Modern Video Script Generator Dashboard
+   ========================================================================== */
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+  body {
+    overscroll-behavior: none;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  display: none; /* Hidden by default for modern clean look */
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: block;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 19, 28, 0.6);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #31353f;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #494454;
+}
+
+/* Selection */
+::selection {
+  background: rgba(208, 188, 255, 0.3);
+  color: #dfe2ef;
+}
+
+/* Custom Glow & Gradient Effects */
+.ambient-glow-primary {
+  background: radial-gradient(circle, rgba(160, 120, 255, 0.15) 0%, rgba(15, 19, 28, 0) 70%);
+}
+
+.ambient-glow-secondary {
+  background: radial-gradient(circle, rgba(76, 215, 246, 0.12) 0%, rgba(15, 19, 28, 0) 70%);
+}
+
+.glass-panel {
+  background: rgba(24, 27, 37, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Material Symbols Adjustments */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.material-symbols-outlined.fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Animated Pulse Dot */
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.5;
+  }
+}
+
+.soft-pulse {
+  animation: softPulse 2.4s infinite ease-in-out;
+}
+
+/* Toast Transition Helper */
+#toastNotification {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Modal Backdrop Animation */
+.modal-overlay {
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.hidden {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.modal-overlay:not(.hidden) {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Shimmer Loading Skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #1c1f29 25%, #262a34 50%, #1c1f29 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
